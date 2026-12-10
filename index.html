@@ -598,7 +598,13 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
                     </svg>
-                    <span>4. คัดแยกมิเตอร์ (AI)</span>
+                    <span>4. คัดแยกอุปกรณ์ (AI)</span>
+                </button>
+                <button onclick="switchMainTab('annual')" id="mainTab-annual" class="px-4 py-1.5 rounded-lg text-xs md:text-sm font-medium transition text-purple-200 hover:text-white flex items-center gap-1.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                    </svg>
+                    <span>5. นับคลังประจำปี (5.2/5.4)</span>
                 </button>
             </div>
         </div>
@@ -607,17 +613,35 @@
     <!-- ================= VIEW 1: ภาพรวมคลังพัสดุ (MB52 vs IQ09) ================= -->
     <main id="view-inventory" class="max-w-7xl mx-auto px-4 py-6 flex-grow w-full space-y-6">
 
-        <div class="flex justify-between items-center bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
-            <div class="flex items-center space-x-2 text-xs">
-                <span id="statusIndicator" class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span id="statusText" class="text-slate-600 font-medium">กำลังเตรียมเชื่อมต่อฐานข้อมูล...</span>
-            </div>
-            <button id="refreshBtn" onclick="loadData()" class="flex items-center gap-1.5 text-xs bg-peaPurple hover:bg-purple-800 text-white px-3.5 py-1.5 rounded-xl transition shadow-sm">
+        <!-- แถบเลือกโหมดทีมงานเฉพาะ (ซ่อน/กรองหม้อแปลง-มิเตอร์แยกทีม) + สถานะ -->
+        <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 space-y-3">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+                <div class="flex items-center space-x-2 text-xs">
+                    <span id="statusIndicator" class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span id="statusText" class="text-slate-600 font-medium">กำลังเตรียมเชื่อมต่อฐานข้อมูล...</span>
+                </div>
+                <button id="refreshBtn" onclick="loadData()" class="flex items-center gap-1.5 text-xs bg-peaPurple hover:bg-purple-800 text-white px-3.5 py-1.5 rounded-xl transition shadow-sm">
                 <svg id="refreshIcon" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                 </svg>
                 <span>รีเฟรชข้อมูลสต็อค</span>
             </button>
+            </div>
+            <div class="pt-2.5 border-t border-slate-100 flex flex-wrap items-center gap-2 text-xs">
+                <span class="font-bold text-slate-600 mr-1">👥 มุมมองเฉพาะทีมงาน:</span>
+                <button type="button" onclick="setTeamMode('all')" id="teamBtn-all" class="px-3 py-1.5 rounded-xl font-semibold bg-peaPurple text-white shadow-sm transition">
+                    🌐 ทั้งหมด (ทุกอุปกรณ์)
+                </button>
+                <button type="button" onclick="setTeamMode('meter')" id="teamBtn-meter" class="px-3 py-1.5 rounded-xl font-medium bg-slate-100 text-slate-700 hover:bg-purple-50 hover:text-peaPurple border border-slate-200 transition">
+                    ⚡ ทีมงานมิเตอร์ &amp; CT/VT (ไม่แสดงหม้อแปลง)
+                </button>
+                <button type="button" onclick="setTeamMode('transformer')" id="teamBtn-transformer" class="px-3 py-1.5 rounded-xl font-medium bg-slate-100 text-slate-700 hover:bg-amber-50 hover:text-amber-800 border border-slate-200 transition">
+                    🔋 ทีมงานหม้อแปลง (TR)
+                </button>
+                <button type="button" onclick="setTeamMode('cable')" id="teamBtn-cable" class="px-3 py-1.5 rounded-xl font-medium bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 border border-slate-200 transition">
+                    🧵 ทีมงานสายไฟ &amp; อุปกรณ์ประกอบ
+                </button>
+            </div>
         </div>
 
         <!-- Summary Cards Grid -->
@@ -2000,7 +2024,7 @@
                     <!-- Right Column: Meter Replacement Details -->
                     <div class="p-2 flex flex-col justify-between" style="min-height: 185px;">
                         <div>
-                            <div class="text-xs">ผบป. (เลขที่ใบเสร็จรับเงินค่ามิเตอร์ชำรุด) <span class="form-dot-line w-28" contenteditable="true"></span></div>
+                            <div class="text-xs">ผปบ. (เลขที่ใบเสร็จรับเงินค่ามิเตอร์ชำรุด) <span class="form-dot-line w-28" contenteditable="true"></span></div>
                         </div>
                         <div class="border border-black p-2 mt-1 space-y-1">
                             <div class="font-bold text-xs">ผมต. (รายละเอียดสำหรับสับเปลี่ยนมิเตอร์)</div>
@@ -2522,13 +2546,31 @@
                         </span>
                     </div>
 
+                    <!-- ปุ่มเลือกประเภทอุปกรณ์คัดแยก -->
+                    <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                        <div class="text-2xs font-bold text-slate-500 mb-1.5">เลือกประเภทอุปกรณ์ที่ต้องการคัดแยก:</div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-xs">
+                            <button type="button" onclick="setSortingEquipCategory('มิเตอร์')" id="sortCatBtn-meter" class="px-2.5 py-2 rounded-lg font-bold bg-peaPurple text-white shadow-sm transition">⚡ มิเตอร์</button>
+                            <button type="button" onclick="setSortingEquipCategory('CT-VT')" id="sortCatBtn-ctvt" class="px-2.5 py-2 rounded-lg font-medium bg-white text-slate-700 border border-slate-200 hover:bg-purple-50 transition">🔌 CT / VT</button>
+                            <button type="button" onclick="setSortingEquipCategory('หม้อแปลง')" id="sortCatBtn-transformer" class="px-2.5 py-2 rounded-lg font-medium bg-white text-slate-700 border border-slate-200 hover:bg-amber-50 transition">🔋 หม้อแปลง (TR)</button>
+                            <button type="button" onclick="setSortingEquipCategory('สายไฟ')" id="sortCatBtn-cable" class="px-2.5 py-2 rounded-lg font-medium bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50 transition">🧵 สายไฟ (รีล)</button>
+                        </div>
+                        <input type="hidden" id="sort_equipCategory" value="มิเตอร์">
+                    </div>
+
+                    <!-- Smart Guardrails Warning Banner -->
+                    <div id="sortingGuardrailAlert" class="hidden bg-amber-50 border border-amber-300 text-amber-900 rounded-xl p-3 text-xs flex items-start gap-2">
+                        <span class="text-base leading-none">⚠️</span>
+                        <div id="sortingGuardrailText" class="font-medium leading-relaxed"></div>
+                    </div>
+
                     <!-- Grid Form Fields -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs">
-                        <!-- หมายเลข PEA (ช่องใหญ่ สำคัญที่สุด) -->
+                        <!-- หมายเลข PEA / TR / รีล -->
                         <div class="md:col-span-2">
                             <label class="block font-bold text-slate-700 mb-1 flex justify-between">
-                                <span>หมายเลข PEA มิเตอร์ <span class="text-red-500">*</span></span>
-                                <span class="text-2xs text-slate-400 font-normal">ตัวเลข 8-10 หลักบนหน้าปัดหรือบาร์โค้ด</span>
+                                <span id="sort_peaLabel">หมายเลข PEA มิเตอร์ / รหัส TR <span class="text-red-500">*</span></span>
+                                <span class="text-2xs text-slate-400 font-normal">ตัวเลข PEA 8-10 หลัก, รหัส TR หรือหมายเลขรีล</span>
                             </label>
                             <div class="flex gap-2">
                                 <input type="text" id="sort_peaNo" placeholder="เช่น 9662500417 หรือ 6800552489" 
@@ -2561,11 +2603,50 @@
                                    class="w-full px-3 py-2 text-sm border border-slate-200 focus:border-peaPurple rounded-xl focus:outline-none">
                         </div>
 
-                        <!-- พิกัดกระแส & แรงดัน -->
+                        <!-- พิกัดกระแส & แรงดัน / ขนาด kVA -->
                         <div>
-                            <label class="block font-semibold text-slate-700 mb-1">พิกัดกระแส & แรงดัน</label>
-                            <input type="text" id="sort_spec" placeholder="เช่น 5(100)A 230V หรือ 15(45)A 220V" 
+                            <label id="sort_specLabel" class="block font-semibold text-slate-700 mb-1">พิกัดกระแส &amp; แรงดัน / ขนาด kVA</label>
+                            <input type="text" id="sort_spec" placeholder="เช่น 5(100)A 230V, 200/5A, หรือ 30 kVA 3P" 
                                    class="w-full px-3 py-2 text-sm border border-slate-200 focus:border-peaPurple rounded-xl focus:outline-none">
+                        </div>
+
+                        <!-- รหัสพัสดุ 10 หลัก (SAP) -->
+                        <div>
+                            <label class="block font-semibold text-slate-700 mb-1">รหัสพัสดุ 10 หลัก (SAP)</label>
+                            <input type="text" id="sort_matCode" placeholder="เช่น 1-06-005-0009 หรือ 1-05-000-0002" 
+                                   class="w-full px-3 py-2 text-xs font-mono border border-slate-200 focus:border-peaPurple rounded-xl focus:outline-none">
+                        </div>
+
+                        <!-- แบทช์ (N/R/B) และ สถานะสต็อค (ใช้ได้/ระงับ) -->
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block font-semibold text-slate-700 mb-1">แบทช์ (Batch)</label>
+                                <select id="sort_batch" class="w-full px-2.5 py-2 text-xs border border-slate-200 rounded-xl focus:border-peaPurple focus:outline-none bg-white">
+                                    <option value="R">R - ถอนคืน/ใช้ซ้ำ</option>
+                                    <option value="N">N - ของใหม่</option>
+                                    <option value="B">B - ชำรุด/รอซ่อม</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block font-semibold text-slate-700 mb-1">สถานะสต็อค SAP</label>
+                                <select id="sort_stockStatus" class="w-full px-2.5 py-2 text-xs border border-slate-200 rounded-xl focus:border-peaPurple focus:outline-none bg-white">
+                                    <option value="1: ใช้ได้">1 - ใช้ได้ (Unrestricted)</option>
+                                    <option value="2: ตรวจสอบคุณภาพ">2 - ตรวจสอบคุณภาพ</option>
+                                    <option value="7: ระงับ (Block Stock)">7 - ระงับ (Block Stock)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- จุดเก็บ / โซน และ เลขที่เอกสารอ้างอิง -->
+                        <div>
+                            <label class="block font-semibold text-slate-700 mb-1">สถานที่เก็บ / โซนในคลัง (SL / Bin)</label>
+                            <input type="text" id="sort_storageZone" placeholder="เช่น 1001 โซน A, 2001 ลานหม้อแปลง" 
+                                   class="w-full px-3 py-2 text-xs border border-slate-200 focus:border-peaPurple rounded-xl focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-slate-700 mb-1">เลขที่เอกสารอ้างอิง / กฟฟ.ปลายทาง</label>
+                            <input type="text" id="sort_refDoc" placeholder="เช่น ใบเบิก/ใบโอน กฟส.ชุมแพ" 
+                                   class="w-full px-3 py-2 text-xs border border-slate-200 focus:border-peaPurple rounded-xl focus:outline-none">
                         </div>
                     </div>
 
@@ -2719,6 +2800,9 @@
                         </svg>
                         <span>Export ทั้งหมด</span>
                     </button>
+                    <button onclick="sendSelectedSortingToForm7()" class="bg-purple-50 hover:bg-purple-100 text-peaPurple px-3.5 py-2 rounded-xl text-xs font-bold border border-purple-300 transition flex items-center gap-1.5 shadow-sm" title="นำรายการที่ติ๊กเลือกไปใส่ในใบบรรจุหีบห่อ (ฟอร์ม 7)">
+                        <span>📦 ส่งไป Form 7 (ใบบรรจุหีบห่อ)</span>
+                    </button>
                     <button onclick="exportBlockStockToCSV()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 px-3.5 py-2 rounded-xl text-xs font-bold border border-rose-300 transition flex items-center gap-1.5 shadow-sm" title="ส่งออกเฉพาะรายการ Block Stock รอขายทอดตลาด / จำหน่าย">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-rose-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -2749,13 +2833,15 @@
                 <table class="w-full text-xs text-left text-slate-700 font-kanit">
                     <thead class="bg-slate-100 text-slate-700 uppercase font-semibold border-b border-slate-200">
                         <tr>
-                            <th class="p-2.5 text-center w-12">ลำดับ</th>
-                            <th class="p-2.5 w-32">วัน-เวลา</th>
+                            <th class="p-2.5 text-center w-8"><input type="checkbox" onchange="toggleSelectAllSorting(this.checked)" title="เลือกทั้งหมด"></th>
+                            <th class="p-2.5 text-center w-10">ที่</th>
+                            <th class="p-2.5 w-28">วัน-เวลา</th>
+                            <th class="p-2.5 text-center w-20">ประเภท</th>
                             <th class="p-2.5 text-center w-24">ทิศทาง</th>
-                            <th class="p-2.5 w-28">หมายเลข PEA</th>
-                            <th class="p-2.5 w-32">หมายเลข CA</th>
-                            <th class="p-2.5">ชื่อผู้ใช้ไฟฟ้า</th>
-                            <th class="p-2.5 text-center w-20">หน่วย kWh</th>
+                            <th class="p-2.5 w-28">PEA / รหัส TR</th>
+                            <th class="p-2.5 w-28">รหัสพัสดุ / แบทช์</th>
+                            <th class="p-2.5">ผู้ใช้ไฟ / สถานที่</th>
+                            <th class="p-2.5 text-center w-20">หน่วย/พิกัด</th>
                             <th class="p-2.5 w-24">ยี่ห้อ</th>
                             <th class="p-2.5">สาเหตุการคัดแยก</th>
                             <th class="p-2.5 w-24">ผู้บันทึก</th>
@@ -2773,6 +2859,171 @@
             </div>
         </div>
 
+    </main>
+
+    <!-- ================= VIEW 5: นับคลังประจำปี (5.2 / 5.4 & เทียบยอด MB52) ================= -->
+    <main id="view-annual-count" class="max-w-7xl mx-auto px-4 py-6 flex-grow w-full space-y-6 hidden">
+        <!-- Header Banner -->
+        <div class="bg-gradient-to-r from-purple-900 via-peaPurple to-purple-800 rounded-2xl shadow-md p-6 text-white border border-purple-700/50 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-peaGold text-slate-900">ANNUAL COUNT 2569</span>
+                    <h2 class="text-xl md:text-2xl font-bold tracking-wide">ระบบตรวจนับคลังประจำปี (5.2 / 5.4 &amp; กระทบยอด MB52)</h2>
+                </div>
+                <p class="text-purple-200 text-xs md:text-sm mt-1">สรุปยอดนับจากฐานข้อมูล IQ09 + รายการคัดแยก เทียบยอด MB52 (ใช้ได้ / ระงับ) พร้อมส่งออกแบบฟอร์ม 5.2 และ 5.4</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="exportForm54Excel()" class="px-4 py-2 bg-peaGold hover:bg-amber-400 text-slate-900 rounded-xl text-xs font-bold shadow transition flex items-center gap-1.5">
+                    <span>📥 Export แบบฟอร์ม 5.4 (มิเตอร์/CT/VT)</span>
+                </button>
+                <button type="button" onclick="exportForm52Excel()" class="px-4 py-2 bg-emerald-400 hover:bg-emerald-300 text-slate-900 rounded-xl text-xs font-bold shadow transition flex items-center gap-1.5">
+                    <span>📥 Export แบบฟอร์ม 5.2 (สายไฟ)</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Filters & KPI Summary -->
+        <div class="bg-white rounded-2xl shadow-sm p-5 border border-slate-200 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+                <div>
+                    <label class="block font-bold text-slate-600 mb-1">กลุ่มอุปกรณ์ / ทีมงาน</label>
+                    <select id="annualCategoryFilter" onchange="renderAnnualCountDashboard()" class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white focus:border-peaPurple focus:outline-none">
+                        <option value="all">🌐 ทั้งหมด (ทุกหมวด)</option>
+                        <option value="meter">⚡ เฉพาะมิเตอร์ &amp; CT/VT (1-06-...)</option>
+                        <option value="transformer">🔋 เฉพาะหม้อแปลง (1-05-...)</option>
+                        <option value="cable">🧵 เฉพาะสายไฟ &amp; อุปกรณ์ (1-01/1-02/1-04)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-600 mb-1">ที่เก็บสินค้า (SL)</label>
+                    <select id="annualSLFilter" onchange="renderAnnualCountDashboard()" class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white focus:border-peaPurple focus:outline-none">
+                        <option value="">ทั้งหมด (1001 + 2001)</option>
+                        <option value="1001">1001 - คลัง ผมต.กฟจ.ขก.</option>
+                        <option value="2001">2001 - ลาน/คลังหม้อแปลง</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-600 mb-1">แบทช์สต็อค (Batch)</label>
+                    <select id="annualBatchFilter" onchange="renderAnnualCountDashboard()" class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white focus:border-peaPurple focus:outline-none">
+                        <option value="">ทุกแบทช์ (N / R / B)</option>
+                        <option value="N">N - ของใหม่</option>
+                        <option value="R">R - ถอนคืน/ใช้ซ้ำ</option>
+                        <option value="B">B - ชำรุด</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-600 mb-1">ค้นหารหัสพัสดุ / รายการ</label>
+                    <input type="text" id="annualSearchInput" oninput="renderAnnualCountDashboard()" placeholder="เช่น 1-06-005 หรือ 30 KVA" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:border-peaPurple focus:outline-none">
+                </div>
+            </div>
+
+            <!-- 4 KPI Cards -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 pt-2">
+                <div class="p-3.5 rounded-xl bg-purple-50 border border-purple-200">
+                    <div class="text-2xs text-slate-500 font-medium">ยอดตาม MB52 (ใช้ได้ + ระงับ)</div>
+                    <div id="annualKpiMB52" class="text-lg font-bold text-peaPurple mt-0.5">-</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                    <div class="text-2xs text-slate-500 font-medium">ผลนับจาก IQ09 + คัดแยก (ใช้ได้)</div>
+                    <div id="annualKpiAvail" class="text-lg font-bold text-emerald-700 mt-0.5">-</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200">
+                    <div class="text-2xs text-slate-500 font-medium">ผลนับระงับ (Block Stock)</div>
+                    <div id="annualKpiBlocked" class="text-lg font-bold text-rose-700 mt-0.5">-</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+                    <div class="text-2xs text-slate-500 font-medium">ผลต่างรวม (นับจริง - MB52)</div>
+                    <div id="annualKpiDiff" class="text-lg font-bold text-amber-800 mt-0.5">-</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ตารางสรุปเทียบ MB52 (แบบเดียวกับชีต สรุปเทียบ MB52 ใน ตัวอย่างที่ดีที่สุด.xlsx) -->
+        <div class="bg-white rounded-2xl shadow-sm p-5 border border-slate-200 space-y-3">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                <div>
+                    <h3 class="font-bold text-slate-800 text-base">📋 ตารางกระทบยอดตรวจนับเทียบ MB52 (ใช้ได้ / ระงับ / ผลต่าง)</h3>
+                    <p class="text-xs text-slate-500">คำนวณจากยอด MB52 เทียบกับรายการใน IQ09 + รายการคัดแยกนำเข้า/Block Stock + รายการรีลสายไฟ</p>
+                </div>
+                <button type="button" onclick="exportMB52CompareCSV()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-medium border border-slate-300">
+                    📄 Export ตารางเทียบ MB52 (CSV)
+                </button>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-slate-200 max-h-[420px]">
+                <table class="w-full text-xs text-left text-slate-700 font-kanit">
+                    <thead class="bg-slate-100 text-slate-700 font-semibold sticky top-0 border-b border-slate-200">
+                        <tr>
+                            <th class="p-2.5">รหัสพัสดุ</th>
+                            <th class="p-2.5">รายการ / คำอธิบายวัสดุ</th>
+                            <th class="p-2.5 text-right bg-purple-50/70">MB52 ใช้ได้</th>
+                            <th class="p-2.5 text-right bg-purple-50/70">MB52 ระงับ</th>
+                            <th class="p-2.5 text-right bg-purple-50/70">MB52 รวม</th>
+                            <th class="p-2.5 text-right bg-emerald-50/70">นับจริง ใช้ได้</th>
+                            <th class="p-2.5 text-right bg-emerald-50/70">นับจริง ระงับ</th>
+                            <th class="p-2.5 text-right bg-emerald-50/70">นับจริง รวม</th>
+                            <th class="p-2.5 text-right bg-amber-50/70">ผลต่างรวม</th>
+                        </tr>
+                    </thead>
+                    <tbody id="annualMB52TableBody" class="divide-y divide-slate-100 bg-white">
+                        <tr><td colspan="9" class="p-6 text-center text-slate-400">กำลังเตรียมข้อมูลตรวจนับ...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ส่วนบันทึกตรวจนับรีลสายไฟ (แบบฟอร์ม 5.2) -->
+        <div class="bg-white rounded-2xl shadow-sm p-5 border border-slate-200 space-y-4">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-slate-100 pb-3">
+                <div>
+                    <h3 class="font-bold text-slate-800 text-base">🧵 บันทึกรายการตรวจนับสายไฟ (แบบฟอร์ม 5.2 - รีลสาย)</h3>
+                    <p class="text-xs text-slate-500">เพิ่มรายการรีลสายไฟ (รหัสพัสดุ, ความยาวต่อรีล, หมายเลขรีล) เพื่อรวมในยอดเทียบ MB52 และออกไฟล์ 5.2</p>
+                </div>
+                <button type="button" onclick="clearCableReels()" class="text-2xs text-rose-600 hover:underline">🗑️ ล้างรายการรีลสายไฟทั้งหมด</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-6 gap-2.5 text-xs items-end">
+                <div>
+                    <label class="block font-semibold text-slate-600 mb-1">รหัสพัสดุสายไฟ</label>
+                    <input type="text" id="cable_matCode" placeholder="เช่น 1-02-005-0000" class="w-full px-3 py-2 border border-slate-200 rounded-xl font-mono focus:border-peaPurple focus:outline-none">
+                </div>
+                <div class="sm:col-span-2">
+                    <label class="block font-semibold text-slate-600 mb-1">รายการสายไฟ</label>
+                    <input type="text" id="cable_desc" placeholder="เช่น CABLE,AERIAL,AL 22 KV. 1X50 SQ.MM." class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:border-peaPurple focus:outline-none">
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-600 mb-1">ความยาวต่อรีล (เมตร)</label>
+                    <input type="number" id="cable_length" placeholder="เช่น 1500" class="w-full px-3 py-2 border border-slate-200 rounded-xl font-mono focus:border-peaPurple focus:outline-none">
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-600 mb-1">หมายเลขรีล / No.</label>
+                    <input type="text" id="cable_reelNo" placeholder="เช่น 3965" class="w-full px-3 py-2 border border-slate-200 rounded-xl font-mono focus:border-peaPurple focus:outline-none">
+                </div>
+                <div class="flex gap-1.5">
+                    <select id="cable_batch" class="px-2 py-2 border border-slate-200 rounded-xl bg-white">
+                        <option value="N">N</option>
+                        <option value="R">R</option>
+                    </select>
+                    <button type="button" onclick="addCableReelItem()" class="flex-1 px-3 py-2 bg-peaPurple hover:bg-purple-800 text-white font-bold rounded-xl transition">+ เพิ่มรีล</button>
+                </div>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+                <table class="w-full text-xs text-left text-slate-700">
+                    <thead class="bg-slate-50 font-semibold border-b border-slate-200">
+                        <tr>
+                            <th class="p-2 w-10 text-center">#</th>
+                            <th class="p-2">รหัสพัสดุ</th>
+                            <th class="p-2">รายการ</th>
+                            <th class="p-2 text-right">ความยาว (ม.)</th>
+                            <th class="p-2">หมายเลขรีล</th>
+                            <th class="p-2 text-center">แบทช์</th>
+                            <th class="p-2 text-center w-16">ลบ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cableReelTableBody" class="divide-y divide-slate-100">
+                        <tr><td colspan="7" class="p-4 text-center text-slate-400">ยังไม่มีรายการรีลสายไฟที่บันทึกเพิ่มเติม</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </main>
 
     <!-- Modal: ตั้งค่า Gemini API Key -->
@@ -2800,18 +3051,57 @@
             return String(val).replace(/\*\*/g, '').trim();
         }
 
+        window.activeTeamMode = 'all';
+
+        function matchesTeamMode(matCode, productNo, desc, mode) {
+            if (!mode || mode === 'all') return true;
+            const m = String(matCode || '').trim();
+            const p = String(productNo || '').trim().toUpperCase();
+            const d = String(desc || '').trim().toUpperCase();
+            const isTR = m.startsWith('1-05') || p.startsWith('TR') || d.startsWith('TR.') || d.startsWith('TR,');
+            const isMeter = m.startsWith('1-06') || d.includes('METER') || d.includes('CT,') || d.includes('CT.') || d.includes('VT,') || d.includes('VT.');
+            if (mode === 'meter') return isMeter && !isTR;
+            if (mode === 'transformer') return isTR;
+            if (mode === 'cable') return !isTR && !isMeter;
+            return true;
+        }
+
+        function setTeamMode(mode) {
+            window.activeTeamMode = mode || 'all';
+            ['all', 'meter', 'transformer', 'cable'].forEach(m => {
+                const btn = document.getElementById('teamBtn-' + m);
+                if (!btn) return;
+                if (m === window.activeTeamMode) {
+                    btn.className = "px-3 py-1.5 rounded-xl font-semibold bg-peaPurple text-white shadow-sm transition";
+                } else {
+                    btn.className = "px-3 py-1.5 rounded-xl font-medium bg-slate-100 text-slate-700 hover:bg-purple-50 border border-slate-200 transition";
+                }
+            });
+            // ซิงค์ค่าเริ่มต้นในหน้าคัดแยกและหน้านับคลังประจำปี
+            if (mode === 'meter') setSortingEquipCategory('มิเตอร์');
+            else if (mode === 'transformer') setSortingEquipCategory('หม้อแปลง');
+            else if (mode === 'cable') setSortingEquipCategory('สายไฟ');
+
+            const annualCat = document.getElementById('annualCategoryFilter');
+            if (annualCat) annualCat.value = window.activeTeamMode;
+
+            renderDashboardUI(rawMB52Data, allIQ09Data);
+        }
+
         function switchMainTab(tab) {
             const viewInv = document.getElementById('view-inventory');
             const viewZdmr = document.getElementById('view-zdmr');
             const viewForm = document.getElementById('view-meter-form');
             const viewSorting = document.getElementById('view-meter-sorting');
+            const viewAnnual = document.getElementById('view-annual-count');
             const tabInv = document.getElementById('mainTab-inventory');
             const tabZdmr = document.getElementById('mainTab-zdmr');
             const tabForm = document.getElementById('mainTab-form');
             const tabSorting = document.getElementById('mainTab-sorting');
+            const tabAnnual = document.getElementById('mainTab-annual');
 
-            [viewInv, viewZdmr, viewForm, viewSorting].forEach(v => { if (v) v.classList.add('hidden'); });
-            [tabInv, tabZdmr, tabForm, tabSorting].forEach(t => {
+            [viewInv, viewZdmr, viewForm, viewSorting, viewAnnual].forEach(v => { if (v) v.classList.add('hidden'); });
+            [tabInv, tabZdmr, tabForm, tabSorting, tabAnnual].forEach(t => {
                 if (t) t.className = "px-4 py-1.5 rounded-lg text-xs md:text-sm font-medium transition text-purple-200 hover:text-white flex items-center gap-1.5";
             });
 
@@ -2833,18 +3123,27 @@
             } else if (tab === 'sorting') {
                 if (viewSorting) viewSorting.classList.remove('hidden');
                 if (tabSorting) tabSorting.className = activeClass;
+            } else if (tab === 'annual') {
+                if (viewAnnual) viewAnnual.classList.remove('hidden');
+                if (tabAnnual) tabAnnual.className = activeClass;
+                renderAnnualCountDashboard();
+                renderCableReelTable();
             }
         }
 
         function renderDashboardUI(mb52Rows, iq09Rows) {
-            let totalMB52Qty = mb52Rows.reduce((acc, row) => acc + (parseFloat(row[4]) || 0), 0);
+            const mode = window.activeTeamMode || 'all';
+            const teamMB52 = mb52Rows.filter(r => matchesTeamMode(r[0], '', r[2], mode));
+            const teamIQ09 = iq09Rows.filter(r => matchesTeamMode(r[7], r[1] || r[0], r[8], mode));
+
+            let totalMB52Qty = teamMB52.reduce((acc, row) => acc + (parseFloat(row[4]) || 0), 0);
             const mb52CountEl = document.getElementById('totalMB52Count');
             const iq09CountEl = document.getElementById('totalIQ09Count');
-            if (mb52CountEl) mb52CountEl.innerText = totalMB52Qty.toLocaleString() + " ชิ้น (" + mb52Rows.length.toLocaleString() + " รายการ)";
-            if (iq09CountEl) iq09CountEl.innerText = iq09Rows.length.toLocaleString() + " ตัว";
+            if (mb52CountEl) mb52CountEl.innerText = totalMB52Qty.toLocaleString() + " ชิ้น (" + teamMB52.length.toLocaleString() + " รายการ)";
+            if (iq09CountEl) iq09CountEl.innerText = teamIQ09.length.toLocaleString() + " ตัว";
 
-            populateFilterDropdowns(iq09Rows);
-            processComparison(mb52Rows, iq09Rows);
+            populateFilterDropdowns(teamIQ09);
+            processComparison(teamMB52, teamIQ09);
             filterData();
         }
 
@@ -2939,7 +3238,13 @@
                         physicalStatus: row[10] || '-',
                         recorder: row[11] || '-',
                         notes: row[12] || '-',
-                        driveUrl: (row[13] && row[13] !== '-') ? row[13] : ''
+                        driveUrl: (row[13] && row[13] !== '-') ? row[13] : '',
+                        equipCategory: row[14] || 'มิเตอร์',
+                        matCode: row[15] || '-',
+                        batch: row[16] || '-',
+                        stockStatus: row[17] || '-',
+                        storageZone: row[18] || '-',
+                        refDoc: row[19] || '-'
                     }));
                     sortingHistoryData = cloudRecords;
                     localStorage.setItem('PEA_SORTING_HISTORY_LOG', JSON.stringify(sortingHistoryData.slice(0, 500)));
@@ -3009,7 +3314,9 @@
             const subGroupFilter = document.getElementById('filterSubGroup').value;
             const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
 
+            const mode = window.activeTeamMode || 'all';
             filteredIQ09Data = allIQ09Data.filter(row => {
+                if (!matchesTeamMode(row[7], row[1] || row[0], row[8], mode)) return false;
                 let productNo = String(row[1] || "").toLowerCase();
                 let stockType = cleanText(row[6]);
                 let desc = cleanText(row[8]);
@@ -4311,6 +4618,7 @@ const savedRecorder = localStorage.getItem('PEA_METER_RECORDER_NAME');
                     body: JSON.stringify({
                         action: "scanMeterWithAI",
                         pin: "14045",
+                        equipCategory: document.getElementById('sort_equipCategory')?.value || "auto",
                         imageBase64: currentMeterImageDataUrl
                     })
                 });
@@ -4326,14 +4634,18 @@ const savedRecorder = localStorage.getItem('PEA_METER_RECORDER_NAME');
 
                 const result = resultJson.data;
 
-                // Auto-fill Form Fields
-                if (result.pea_no) {
-                    const peaClean = result.pea_no.replace(/[^0-9]/g, '');
+                // Auto-fill Form Fields (รองรับทั้ง มิเตอร์, CT/VT, หม้อแปลง TR, สายไฟ)
+                if (result.equip_category && ['มิเตอร์', 'CT-VT', 'หม้อแปลง', 'สายไฟ'].includes(result.equip_category)) {
+                    setSortingEquipCategory(result.equip_category);
+                }
+                if (result.pea_no || result.reel_no) {
+                    const rawId = String(result.pea_no || result.reel_no || '').trim();
+                    const peaClean = /^TR/i.test(rawId) ? rawId.toUpperCase() : rawId.replace(/[^0-9A-Za-z\-]/g, '');
                     document.getElementById('sort_peaNo').value = peaClean;
                     lookupZDMRForSorting(peaClean);
                 }
-                if (result.kwh_reading) {
-                    document.getElementById('sort_kwh').value = result.kwh_reading;
+                if (result.kwh_reading || result.cable_length) {
+                    document.getElementById('sort_kwh').value = result.kwh_reading || result.cable_length;
                 }
                 if (result.maker) {
                     document.getElementById('sort_maker').value = result.maker;
@@ -4341,9 +4653,9 @@ const savedRecorder = localStorage.getItem('PEA_METER_RECORDER_NAME');
                 if (result.model) {
                     document.getElementById('sort_model').value = result.model;
                 }
-                if (result.phase_wire || result.amp_rating || result.voltage) {
-                    const specParts = [result.phase_wire, result.amp_rating, result.voltage].filter(Boolean);
-                    document.getElementById('sort_spec').value = specParts.join(' / ');
+                if (result.phase_wire || result.amp_rating || result.voltage || result.kva_rating || result.ratio_class) {
+                    const specParts = [result.kva_rating, result.ratio_class, result.phase_wire, result.amp_rating, result.voltage].filter(Boolean);
+                    document.getElementById('sort_spec').value = [...new Set(specParts)].join(' / ');
                 }
                 if (result.ca_no) {
                     document.getElementById('sort_ca').value = result.ca_no;
@@ -4527,6 +4839,8 @@ const savedRecorder = localStorage.getItem('PEA_METER_RECORDER_NAME');
                 if (document.getElementById('sort_address')) document.getElementById('sort_address').value = `คลัง SL: ${foundIQ09.storageLoc} | สถานะ: ${foundIQ09.sysStatus} | ชนิดสต็อก: ${foundIQ09.stockType}`;
                 if (document.getElementById('sort_maker') && foundIQ09.maker && foundIQ09.maker !== '-') document.getElementById('sort_maker').value = foundIQ09.maker;
                 if (document.getElementById('sort_spec') && foundIQ09.spec && foundIQ09.spec !== '-') document.getElementById('sort_spec').value = foundIQ09.spec;
+                if (document.getElementById('sort_matCode') && foundIQ09.matCode && foundIQ09.matCode !== '-') document.getElementById('sort_matCode').value = foundIQ09.matCode;
+                if (document.getElementById('sort_storageZone') && foundIQ09.storageLoc && foundIQ09.storageLoc !== '-') document.getElementById('sort_storageZone').value = foundIQ09.storageLoc;
 
                 if (badge) {
                     badge.className = "text-2xs font-bold px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 border border-blue-300";
@@ -4593,7 +4907,13 @@ const savedRecorder = localStorage.getItem('PEA_METER_RECORDER_NAME');
                 physicalStatus: `${document.getElementById('sort_condition').value} | ตราตะกั่ว: ${document.getElementById('sort_seal').value}`,
                 recorder: recorder,
                 notes: document.getElementById('sort_notes').value.trim() || "-",
-                imageBase64: currentMeterImageDataUrl || ""
+                imageBase64: currentMeterImageDataUrl || "",
+                equipCategory: document.getElementById('sort_equipCategory')?.value || "มิเตอร์",
+                matCode: document.getElementById('sort_matCode')?.value.trim() || "-",
+                batch: document.getElementById('sort_batch')?.value || "-",
+                stockStatus: document.getElementById('sort_stockStatus')?.value || "-",
+                storageZone: document.getElementById('sort_storageZone')?.value.trim() || "-",
+                refDoc: document.getElementById('sort_refDoc')?.value.trim() || "-"
             };
 
             const saveBtn = document.getElementById('btnSaveSorting');
@@ -4631,7 +4951,13 @@ const savedRecorder = localStorage.getItem('PEA_METER_RECORDER_NAME');
                     maker: payload.maker,
                     reason: reason,
                     recorder: recorder,
-                    driveUrl: driveUrl
+                    driveUrl: driveUrl,
+                    equipCategory: payload.equipCategory,
+                    matCode: payload.matCode,
+                    batch: payload.batch,
+                    stockStatus: payload.stockStatus,
+                    storageZone: payload.storageZone,
+                    refDoc: payload.refDoc
                 };
 
                 sortingHistoryData.unshift(newRecord);
@@ -4709,14 +5035,18 @@ const savedRecorder = localStorage.getItem('PEA_METER_RECORDER_NAME');
                     ? `<a href="${item.driveUrl}" target="_blank" class="px-2.5 py-1 bg-purple-50 hover:bg-purple-100 text-peaPurple font-medium rounded-lg border border-purple-200 text-2xs inline-flex items-center gap-1">🖼️ ดูรูป Drive</a>`
                     : '<span class="text-slate-400 text-2xs">-</span>';
 
+                const catText = item.equipCategory || 'มิเตอร์';
+                const matBatch = (item.matCode && item.matCode !== '-') ? `${item.matCode} (${item.batch || '-'})` : (item.batch && item.batch !== '-' ? `Batch: ${item.batch}` : '-');
                 html += `
                     <tr class="hover:bg-purple-50/30 transition">
+                        <td class="p-2 text-center"><input type="checkbox" class="sort-row-cb w-3.5 h-3.5" data-pea="${item.peaNo || ''}" data-mat="${item.matCode || ''}" data-maker="${item.maker || ''}" data-spec="${item.spec || ''}"></td>
                         <td class="p-2.5 text-center font-medium">${idx + 1}</td>
                         <td class="p-2.5 text-slate-500 font-mono text-2xs">${item.timestamp}</td>
+                        <td class="p-2.5 text-center text-2xs font-semibold text-slate-700">${catText}</td>
                         <td class="p-2.5 text-center">${dirBadge}</td>
                         <td class="p-2.5 font-bold font-mono text-peaPurple">${item.peaNo}</td>
-                        <td class="p-2.5 font-mono text-slate-700">${item.caNo || '-'}</td>
-                        <td class="p-2.5 font-medium text-slate-800">${item.customerName || '-'}</td>
+                        <td class="p-2.5 font-mono text-2xs text-slate-600">${matBatch}</td>
+                        <td class="p-2.5 font-medium text-slate-800">${item.customerName || item.caNo || '-'}</td>
                         <td class="p-2.5 text-center font-mono font-bold text-slate-700">${item.kwhReading || '-'}</td>
                         <td class="p-2.5 text-slate-600">${item.maker || '-'}</td>
                         <td class="p-2.5 text-slate-700 font-prompt">${item.reason || '-'}</td>
@@ -4845,6 +5175,371 @@ const savedRecorder = localStorage.getItem('PEA_METER_RECORDER_NAME');
                 }
             });
         });
+
+        // =========================================================================
+        // ประเภทอุปกรณ์คัดแยก (มิเตอร์ / CT-VT / หม้อแปลง / สายไฟ) + Smart Guardrails
+        // =========================================================================
+        function setSortingEquipCategory(cat) {
+            const hiddenInp = document.getElementById('sort_equipCategory');
+            if (hiddenInp) hiddenInp.value = cat;
+
+            const map = { 'มิเตอร์': 'meter', 'CT-VT': 'ctvt', 'หม้อแปลง': 'transformer', 'สายไฟ': 'cable' };
+            Object.entries(map).forEach(([label, key]) => {
+                const btn = document.getElementById('sortCatBtn-' + key);
+                if (!btn) return;
+                if (label === cat) {
+                    btn.className = "px-2.5 py-2 rounded-lg font-bold bg-peaPurple text-white shadow-sm transition";
+                } else {
+                    btn.className = "px-2.5 py-2 rounded-lg font-medium bg-white text-slate-700 border border-slate-200 hover:bg-purple-50 transition";
+                }
+            });
+
+            const peaLbl = document.getElementById('sort_peaLabel');
+            const specLbl = document.getElementById('sort_specLabel');
+            if (peaLbl) {
+                if (cat === 'หม้อแปลง') peaLbl.innerHTML = 'รหัส TR / เลขสินค้าคงคลัง / Serial หม้อแปลง <span class="text-red-500">*</span>';
+                else if (cat === 'สายไฟ') peaLbl.innerHTML = 'หมายเลขรีลสายไฟ (Reel No.) <span class="text-red-500">*</span>';
+                else if (cat === 'CT-VT') peaLbl.innerHTML = 'หมายเลข PEA (CT / VT) <span class="text-red-500">*</span>';
+                else peaLbl.innerHTML = 'หมายเลข PEA มิเตอร์ <span class="text-red-500">*</span>';
+            }
+            if (specLbl) {
+                if (cat === 'หม้อแปลง') specLbl.innerText = 'ขนาด (kVA), เฟส, แรงดัน, สถานะ SAP';
+                else if (cat === 'CT-VT') specLbl.innerText = 'Ratio (เช่น 200/5A) / Class / VA';
+                else if (cat === 'สายไฟ') specLbl.innerText = 'ขนาดสายไฟ & ความยาว (เมตร)';
+                else specLbl.innerText = 'พิกัดกระแส & แรงดัน';
+            }
+        }
+
+        function checkSortingGuardrails(peaVal) {
+            const alertBox = document.getElementById('sortingGuardrailAlert');
+            const alertText = document.getElementById('sortingGuardrailText');
+            if (!alertBox || !alertText) return;
+            const clean = String(peaVal || '').trim();
+            if (!clean) {
+                alertBox.classList.add('hidden');
+                return;
+            }
+            const dup = (sortingHistoryData || []).find(item => String(item.peaNo || '').trim() === clean);
+            if (dup) {
+                alertText.innerText = `พบเลข ${clean} เคยถูกบันทึกในประวัติคัดแยกแล้วเมื่อ ${dup.timestamp} (${dup.direction} โดย ${dup.recorder || '-'}) กรุณาตรวจสอบก่อนบันทึกซ้ำ`;
+                alertBox.classList.remove('hidden');
+            } else {
+                alertBox.classList.add('hidden');
+            }
+        }
+
+        // Hook guardrail check เข้ากับ handlePeaInputChanged
+        const _origHandlePeaInput = typeof handlePeaInputChanged === 'function' ? handlePeaInputChanged : null;
+        function handlePeaInputChanged(val) {
+            checkSortingGuardrails(val);
+            if (_origHandlePeaInput) _origHandlePeaInput(val);
+        }
+
+        function toggleSelectAllSorting(checked) {
+            document.querySelectorAll('.sort-row-cb').forEach(cb => { cb.checked = checked; });
+        }
+
+        function sendSelectedSortingToForm7() {
+            const checked = Array.from(document.querySelectorAll('.sort-row-cb:checked'));
+            if (checked.length === 0) {
+                alert('กรุณาติ๊กเลือกรายการในตารางอย่างน้อย 1 รายการก่อนส่งไป Form 7 ครับ');
+                return;
+            }
+            switchMainTab('form');
+            switchFormType('packing');
+            for (let i = 1; i <= 5; i++) {
+                const codeEl = document.getElementById(`fp_code_${i}`);
+                const qtyEl = document.getElementById(`fp_qty_${i}`);
+                const descEl = document.getElementById(`fp_desc_${i}`);
+                const cb = checked[i - 1];
+                if (cb) {
+                    if (codeEl) codeEl.value = (cb.dataset.mat && cb.dataset.mat !== '-') ? cb.dataset.mat : '';
+                    if (qtyEl) qtyEl.value = '1 เครื่อง';
+                    if (descEl) descEl.value = `PEA: ${cb.dataset.pea || '-'} | ${cb.dataset.maker || ''} ${cb.dataset.spec || ''}`.trim();
+                } else {
+                    if (codeEl) codeEl.value = '';
+                    if (qtyEl) qtyEl.value = '';
+                    if (descEl) descEl.value = '';
+                }
+            }
+            alert(`ส่งรายการที่เลือก ${Math.min(checked.length, 5)} รายการลงในแบบฟอร์ม 7 (ใบบรรจุหีบห่อ) เรียบร้อยแล้วครับ!`);
+        }
+
+        // =========================================================================
+        // VIEW 5: ตรวจนับคลังประจำปี (เทียบ MB52 + แบบฟอร์ม 5.4 & 5.2)
+        // =========================================================================
+        let cableReelsList = [];
+        try {
+            cableReelsList = JSON.parse(localStorage.getItem('PEA_ANNUAL_CABLE_REELS') || '[]');
+        } catch(e) { cableReelsList = []; }
+
+        let latestAnnualRows = [];
+
+        function addCableReelItem() {
+            const matCode = (document.getElementById('cable_matCode')?.value || '').trim();
+            const desc = (document.getElementById('cable_desc')?.value || '').trim();
+            const length = parseFloat(document.getElementById('cable_length')?.value || '0') || 0;
+            const reelNo = (document.getElementById('cable_reelNo')?.value || '').trim();
+            const batch = document.getElementById('cable_batch')?.value || 'N';
+            if (!matCode || !reelNo || length <= 0) {
+                alert('กรุณากรอก รหัสพัสดุ, ความยาว (เมตร) และ หมายเลขรีล ให้ครบถ้วนครับ');
+                return;
+            }
+            cableReelsList.push({ matCode, desc: desc || 'สายไฟฟ้า', length, reelNo, batch, storage: '1001' });
+            localStorage.setItem('PEA_ANNUAL_CABLE_REELS', JSON.stringify(cableReelsList));
+            document.getElementById('cable_reelNo').value = '';
+            renderCableReelTable();
+            renderAnnualCountDashboard();
+        }
+
+        function removeCableReel(idx) {
+            cableReelsList.splice(idx, 1);
+            localStorage.setItem('PEA_ANNUAL_CABLE_REELS', JSON.stringify(cableReelsList));
+            renderCableReelTable();
+            renderAnnualCountDashboard();
+        }
+
+        function clearCableReels() {
+            if (!confirm('ต้องการล้างรายการรีลสายไฟทั้งหมดหรือไม่?')) return;
+            cableReelsList = [];
+            localStorage.setItem('PEA_ANNUAL_CABLE_REELS', '[]');
+            renderCableReelTable();
+            renderAnnualCountDashboard();
+        }
+
+        function renderCableReelTable() {
+            const tbody = document.getElementById('cableReelTableBody');
+            if (!tbody) return;
+            if (!cableReelsList.length) {
+                tbody.innerHTML = '<tr><td colspan="7" class="p-4 text-center text-slate-400">ยังไม่มีรายการรีลสายไฟที่บันทึกเพิ่มเติม</td></tr>';
+                return;
+            }
+            tbody.innerHTML = cableReelsList.map((r, i) => `
+                <tr class="hover:bg-slate-50">
+                    <td class="p-2 text-center">${i + 1}</td>
+                    <td class="p-2 font-mono">${r.matCode}</td>
+                    <td class="p-2">${r.desc}</td>
+                    <td class="p-2 text-right font-mono">${Number(r.length).toLocaleString()}</td>
+                    <td class="p-2 font-mono font-bold">${r.reelNo}</td>
+                    <td class="p-2 text-center">${r.batch}</td>
+                    <td class="p-2 text-center"><button type="button" onclick="removeCableReel(${i})" class="text-rose-600 hover:underline">ลบ</button></td>
+                </tr>
+            `).join('');
+        }
+
+        function renderAnnualCountDashboard() {
+            const cat = document.getElementById('annualCategoryFilter')?.value || 'all';
+            const sl = document.getElementById('annualSLFilter')?.value || '';
+            const batchFilter = document.getElementById('annualBatchFilter')?.value || '';
+            const q = (document.getElementById('annualSearchInput')?.value || '').trim().toLowerCase();
+
+            const summaryMap = {};
+            const ensureMat = (matCode, desc) => {
+                const k = String(matCode || '').trim() || '-';
+                if (!summaryMap[k]) {
+                    summaryMap[k] = { matCode: k, desc: desc || '-', mb52Avail: 0, mb52Blocked: 0, countAvail: 0, countBlocked: 0 };
+                } else if ((!summaryMap[k].desc || summaryMap[k].desc === '-') && desc) {
+                    summaryMap[k].desc = desc;
+                }
+                return summaryMap[k];
+            };
+
+            // 1) รวม MB52
+            (rawMB52Data || []).forEach(r => {
+                const mat = String(r[0] || '').trim();
+                const batch = String(r[1] || '').trim();
+                const desc = String(r[2] || '').trim();
+                if (!matchesTeamMode(mat, '', desc, cat)) return;
+                if (batchFilter && batch !== batchFilter) return;
+                const obj = ensureMat(mat, desc);
+                obj.mb52Avail += parseFloat(r[4]) || 0;
+                obj.mb52Blocked += parseFloat(r[11]) || 0;
+            });
+
+            // 2) นับจาก IQ09
+            (allIQ09Data || []).forEach(r => {
+                const mat = String(r[7] || '').trim();
+                const prod = String(r[1] || r[0] || '').trim();
+                const desc = String(r[8] || '').trim();
+                const stockType = String(r[6] || '').trim();
+                const rowSL = String(r[12] || '').replace('.0', '').trim();
+                const rowBatch = String(r[13] || '').trim();
+                if (!matchesTeamMode(mat, prod, desc, cat)) return;
+                if (sl && rowSL !== sl) return;
+                if (batchFilter && rowBatch !== batchFilter) return;
+                const obj = ensureMat(mat, desc);
+                if (stockType.startsWith('7')) obj.countBlocked += 1;
+                else obj.countAvail += 1;
+            });
+
+            // 3) นับเพิ่มจากรีลสายไฟ (Form 5.2)
+            (cableReelsList || []).forEach(c => {
+                if (!matchesTeamMode(c.matCode, '', c.desc, cat)) return;
+                if (batchFilter && c.batch !== batchFilter) return;
+                const obj = ensureMat(c.matCode, c.desc);
+                obj.countAvail += parseFloat(c.length) || 0;
+            });
+
+            latestAnnualRows = Object.values(summaryMap).filter(item => {
+                if (!q) return true;
+                return item.matCode.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q);
+            }).sort((a, b) => a.matCode.localeCompare(b.matCode));
+
+            let sumMB52 = 0, sumAvail = 0, sumBlocked = 0;
+            const tbody = document.getElementById('annualMB52TableBody');
+            if (tbody) {
+                if (!latestAnnualRows.length) {
+                    tbody.innerHTML = '<tr><td colspan="9" class="p-6 text-center text-slate-400">ไม่พบรายการที่ตรงกับเงื่อนไข</td></tr>';
+                } else {
+                    tbody.innerHTML = latestAnnualRows.map(item => {
+                        const mb52Tot = item.mb52Avail + item.mb52Blocked;
+                        const cntTot = item.countAvail + item.countBlocked;
+                        const diff = cntTot - mb52Tot;
+                        sumMB52 += mb52Tot;
+                        sumAvail += item.countAvail;
+                        sumBlocked += item.countBlocked;
+                        const diffCls = diff === 0 ? 'text-emerald-700 bg-emerald-50' : (diff < 0 ? 'text-rose-700 bg-rose-50 font-bold' : 'text-amber-800 bg-amber-50 font-bold');
+                        return `
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-2.5 font-mono font-semibold text-peaPurple">${item.matCode}</td>
+                                <td class="p-2.5">${item.desc}</td>
+                                <td class="p-2.5 text-right font-mono">${item.mb52Avail.toLocaleString()}</td>
+                                <td class="p-2.5 text-right font-mono">${item.mb52Blocked.toLocaleString()}</td>
+                                <td class="p-2.5 text-right font-mono font-semibold">${mb52Tot.toLocaleString()}</td>
+                                <td class="p-2.5 text-right font-mono text-emerald-700">${item.countAvail.toLocaleString()}</td>
+                                <td class="p-2.5 text-right font-mono text-rose-700">${item.countBlocked.toLocaleString()}</td>
+                                <td class="p-2.5 text-right font-mono font-bold">${cntTot.toLocaleString()}</td>
+                                <td class="p-2.5 text-right font-mono ${diffCls}">${diff > 0 ? '+' + diff.toLocaleString() : diff.toLocaleString()}</td>
+                            </tr>
+                        `;
+                    }).join('');
+                }
+            }
+
+            const totalDiff = (sumAvail + sumBlocked) - sumMB52;
+            const k1 = document.getElementById('annualKpiMB52');
+            const k2 = document.getElementById('annualKpiAvail');
+            const k3 = document.getElementById('annualKpiBlocked');
+            const k4 = document.getElementById('annualKpiDiff');
+            if (k1) k1.innerText = sumMB52.toLocaleString();
+            if (k2) k2.innerText = sumAvail.toLocaleString();
+            if (k3) k3.innerText = sumBlocked.toLocaleString();
+            if (k4) k4.innerText = (totalDiff > 0 ? '+' : '') + totalDiff.toLocaleString();
+        }
+
+        function exportMB52CompareCSV() {
+            if (!latestAnnualRows.length) {
+                alert('ไม่มีข้อมูลสำหรับส่งออก');
+                return;
+            }
+            let csv = '\uFEFFรหัสพัสดุ,รายการ,MB52 ใช้ได้,MB52 ระงับ,MB52 รวม,นับจริง ใช้ได้,นับจริง ระงับ,นับจริง รวม,ผลต่าง\n';
+            latestAnnualRows.forEach(item => {
+                const mbTot = item.mb52Avail + item.mb52Blocked;
+                const cntTot = item.countAvail + item.countBlocked;
+                csv += `"${item.matCode}","${item.desc.replace(/"/g, '""')}",${item.mb52Avail},${item.mb52Blocked},${mbTot},${item.countAvail},${item.countBlocked},${cntTot},${cntTot - mbTot}\n`;
+            });
+            downloadCSV(csv, `PEA_DKKN_MB52_Compare_${new Date().toISOString().slice(0,10)}.csv`);
+        }
+
+        // Export แบบฟอร์ม 5.4 (จัดเรียงเลข PEA 10 ตัวต่อแถว แยกตาม รหัสพัสดุ + แบทช์)
+        function exportForm54Excel() {
+            const cat = document.getElementById('annualCategoryFilter')?.value || 'all';
+            const sl = document.getElementById('annualSLFilter')?.value || '';
+            const batchFilter = document.getElementById('annualBatchFilter')?.value || '';
+
+            const groups = {};
+            (allIQ09Data || []).forEach(r => {
+                const mat = String(r[7] || '').trim();
+                const prod = String(r[1] || r[0] || '').trim();
+                const desc = String(r[8] || '').trim();
+                const rowSL = String(r[12] || '').replace('.0', '').trim();
+                const batch = String(r[13] || 'R').trim();
+                if (!matchesTeamMode(mat, prod, desc, cat)) return;
+                if (sl && rowSL !== sl) return;
+                if (batchFilter && batch !== batchFilter) return;
+                const key = `${mat}||${batch}`;
+                if (!groups[key]) groups[key] = { matCode: mat, desc, batch, items: [] };
+                if (prod) groups[key].items.push(prod);
+            });
+
+            const groupList = Object.values(groups).sort((a, b) => a.matCode.localeCompare(b.matCode) || a.batch.localeCompare(b.batch));
+            if (!groupList.length) {
+                alert('ไม่พบข้อมูลสำหรับสร้างแบบฟอร์ม 5.4');
+                return;
+            }
+
+            let rowsHtml = '';
+            groupList.forEach((g, idx) => {
+                g.items.sort();
+                rowsHtml += `<tr style="background:#f3f4f6;font-weight:bold;"><td>${idx + 1}</td><td>${g.matCode}</td><td colspan="10">${g.desc}</td><td></td><td></td><td style="text-align:center;">${g.batch}</td></tr>`;
+                for (let i = 0; i < g.items.length; i += 10) {
+                    const chunk = g.items.slice(i, i + 10);
+                    const tds = Array.from({ length: 10 }, (_, j) => `<td style="mso-number-format:'\\@';">${chunk[j] || ''}</td>`).join('');
+                    rowsHtml += `<tr><td></td><td></td>${tds}<td style="mso-number-format:'\\@';">${chunk[0] || ''}</td><td style="mso-number-format:'\\@';">${chunk[chunk.length - 1] || ''}</td><td style="text-align:center;">${g.batch}</td></tr>`;
+                }
+                rowsHtml += `<tr><td colspan="12"></td><td>รวมทั้งหมด</td><td style="font-weight:bold;">${g.items.length}</td><td style="text-align:center;">${g.batch}</td></tr>`;
+            });
+
+            const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>table{border-collapse:collapse;font-family:'TH Sarabun New',sans-serif;font-size:14pt;}td,th{border:1px solid #333;padding:4px;}</style></head><body><table>
+                <tr><td colspan="15" style="border:none;font-weight:bold;font-size:16pt;">คลังพัสดุ กฟจ.ขอนแก่น โรงงาน D030 | สถานที่จัดเก็บ SL: ${sl || 'ทั้งหมด'}</td></tr>
+                <tr><td colspan="15" style="border:none;font-weight:bold;font-size:16pt;">รายละเอียดประกอบการตรวจนับพัสดุประเภท มิเตอร์ ซีที. วีที. หม้อแปลง (แบบฟอร์ม 5.4)</td></tr>
+                <tr style="background:#d1d5db;font-weight:bold;text-align:center;"><th>ที่</th><th>รหัสพัสดุ</th><th colspan="10">รายการ / หมายเลข PEA (10 ตัวต่อแถว)</th><th>จาก PEA เริ่ม</th><th>ถึง PEA สิ้นสุด</th><th>แบทช์</th></tr>
+                ${rowsHtml}
+            </table></body></html>`;
+
+            const blob = new Blob(['﻿' + html], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Form5_4_Count_D030_${new Date().toISOString().slice(0,10)}.xls`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        // Export แบบฟอร์ม 5.2 (สายไฟฟ้า - รีลละ ... เมตร)
+        function exportForm52Excel() {
+            if (!cableReelsList.length) {
+                alert('ยังไม่มีรายการรีลสายไฟที่บันทึก กรุณาเพิ่มข้อมูลรีลสายไฟด้านล่างก่อนครับ');
+                return;
+            }
+            const byMat = {};
+            cableReelsList.forEach(r => {
+                const k = `${r.matCode}||${r.batch}`;
+                if (!byMat[k]) byMat[k] = { matCode: r.matCode, desc: r.desc, batch: r.batch, byLen: {} };
+                const lenKey = String(r.length);
+                if (!byMat[k].byLen[lenKey]) byMat[k].byLen[lenKey] = [];
+                byMat[k].byLen[lenKey].push(r.reelNo);
+            });
+
+            let rowsHtml = '';
+            Object.values(byMat).forEach((g, idx) => {
+                rowsHtml += `<tr style="background:#f3f4f6;font-weight:bold;"><td>${idx + 1}</td><td>${g.matCode}</td><td colspan="11">${g.desc}</td><td style="text-align:center;">${g.batch}</td><td>1001</td></tr>`;
+                let sumLen = 0;
+                Object.entries(g.byLen).forEach(([lenStr, reels]) => {
+                    const lenNum = parseFloat(lenStr) || 0;
+                    sumLen += lenNum * reels.length;
+                    const tds = Array.from({ length: 10 }, (_, j) => `<td style="mso-number-format:'\\@';">${reels[j] || ''}</td>`).join('');
+                    rowsHtml += `<tr><td></td><td></td><td>รีลละ ${Number(lenStr).toLocaleString()} เมตร</td>${tds}<td>${g.batch}</td><td>1001</td></tr>`;
+                });
+                rowsHtml += `<tr><td></td><td></td><td style="font-weight:bold;">รวม ${sumLen.toLocaleString()} เมตร</td><td colspan="12"></td></tr>`;
+            });
+
+            const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>table{border-collapse:collapse;font-family:'TH Sarabun New',sans-serif;font-size:14pt;}td,th{border:1px solid #333;padding:4px;}</style></head><body><table>
+                <tr><td colspan="15" style="border:none;font-weight:bold;font-size:16pt;">คลังพัสดุ กฟจ.ขอนแก่น โรงงาน D030 | รายละเอียดประกอบการตรวจนับพัสดุประเภท สายไฟฟ้า (แบบฟอร์ม 5.2)</td></tr>
+                <tr style="background:#d1d5db;font-weight:bold;text-align:center;"><th>ที่</th><th>รหัสพัสดุ</th><th>รายการ / ความยาว</th><th colspan="10">หมายเลขรีลสาย / No.</th><th>แบทช์</th><th>สถานที่จัดเก็บ</th></tr>
+                ${rowsHtml}
+            </table></body></html>`;
+
+            const blob = new Blob(['﻿' + html], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Form5_2_Cable_D030_${new Date().toISOString().slice(0,10)}.xls`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
 
         // Init sorting module
         initSortingModule();
